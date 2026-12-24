@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCAO-F Practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Anthropic Exam Practice</p>
+      <h1>CCAO-F — Foundations</h1>
+    </div>
+    <div class="top-actions">
+      <button id="themeButton" class="icon-button" type="button" title="Đổi giao diện" aria-label="Đổi giao diện">◐</button>
+      <button id="resetButton" class="icon-button" type="button" title="Làm lại toàn bộ" aria-label="Làm lại toàn bộ">↻</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <label for="setFilter">Bộ đề</label>
+      <select id="setFilter">
+        <option value="all">Tất cả 196 câu</option>
+      </select>
+
+      <label for="domainFilter">Chuyên đề</label>
+      <select id="domainFilter">
+        <option value="all">Tất cả chuyên đề</option>
+      </select>
+
+      <button id="shuffleButton" class="primary-button" type="button">Luyện ngẫu nhiên</button>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>Tiến độ phiên làm bài</span>
+          <strong id="progressText">0/0</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="stats">
+          <div><span>Đúng</span><strong id="correctCount">0</strong></div>
+          <div><span>Sai</span><strong id="wrongCount">0</strong></div>
+          <div><span>Chưa làm</span><strong id="remainingCount">0</strong></div>
+        </div>
+      </div>
+
+      <label for="questionJump">Đi tới câu</label>
+      <input id="questionJump" type="number" min="1" placeholder="Nhập số thứ tự">
+
+      <div id="questionList" class="question-list"></div>
+    </aside>
+
+    <section class="question-area">
+      <div id="loading" class="loading">Đang tải dữ liệu...</div>
+      <article id="questionCard" class="question-card" hidden>
+        <div class="question-meta">
+          <span id="questionNumber" class="pill"></span>
+          <span id="questionSet" class="pill muted"></span>
+          <span id="questionDomain" class="pill domain"></span>
+        </div>
+
+        <div id="caseBlock" class="case-block">
+          <h2>Tình huống</h2>
+          <p id="caseText"></p>
+        </div>
+
+        <h2 id="stemText" class="stem"></h2>
+        <div id="options" class="options"></div>
+
+        <div id="feedback" class="feedback" hidden></div>
+
+        <div class="navigation">
+          <button id="prevButton" class="icon-button" type="button" title="Câu trước" aria-label="Câu trước">←</button>
+          <button id="revealButton" class="icon-button" type="button" title="Xem đáp án" aria-label="Xem đáp án">👁</button>
+          <button id="resetButtonBottom" class="icon-button" type="button" title="Làm lại toàn bộ" aria-label="Làm lại toàn bộ">↻</button>
+          <button id="nextButton" class="icon-button" type="button" title="Câu sau" aria-label="Câu sau">→</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
