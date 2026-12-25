@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CCAO-F Practice</title>
+  <title>CCAO-F — Học và luyện tập</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,11 +30,30 @@
         <option value="all">Tất cả chuyên đề</option>
       </select>
 
-      <button id="shuffleButton" class="primary-button" type="button">Luyện ngẫu nhiên</button>
+      <div class="practice-setup">
+        <div class="section-heading">
+          <div>
+            <span class="section-icon">✦</span>
+            <h2>Practice có giờ</h2>
+          </div>
+          <span class="setup-caption">Tùy chỉnh bài thi</span>
+        </div>
+        <label for="questionLimit">Số câu hỏi</label>
+        <input id="questionLimit" type="number" min="1" value="70" inputmode="numeric" required>
+        <label for="timeLimit">Thời gian (phút)</label>
+        <input id="timeLimit" type="number" min="1" value="120" inputmode="numeric" required>
+        <button id="startPracticeButton" class="primary-button" type="button">Bắt đầu practice <span>→</span></button>
+      </div>
+
+      <button id="reviewWrongButton" class="review-button" type="button">
+        <span>Ôn lại câu sai</span>
+        <strong id="wrongReviewCount">0</strong>
+      </button>
+      <button id="shuffleButton" class="secondary-button shuffle-button" type="button">Luyện ngẫu nhiên</button>
 
       <div class="progress-card">
         <div class="progress-head">
-          <span>Tiến độ phiên làm bài</span>
+          <span id="progressLabel">Tiến độ phiên làm bài</span>
           <strong id="progressText">0/0</strong>
         </div>
         <div class="progress-track">
@@ -54,6 +73,14 @@
     </aside>
 
     <section class="question-area">
+      <div id="practiceStatus" class="practice-status" hidden aria-live="polite">
+        <div>
+          <span class="live-dot"></span>
+          <span id="practiceStatusText">PRACTICE ĐANG DIỄN RA</span>
+        </div>
+        <strong id="timerText">120:00</strong>
+        <button id="finishPracticeButton" class="finish-button" type="button">Nộp bài</button>
+      </div>
       <div id="loading" class="loading">Đang tải dữ liệu...</div>
       <article id="questionCard" class="question-card" hidden>
         <div class="question-meta">
