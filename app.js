@@ -175,7 +175,7 @@ function renderQuestion() {
   q.options.forEach(option => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "option";
+    button.className = "option btn text-start";
     button.dataset.key = option.key;
     button.innerHTML = `<span class="option-key">${option.key}</span><span>${escapeHtml(option.text)}</span>`;
 
@@ -303,7 +303,9 @@ function updateProgress() {
     ? "Tiến độ practice"
     : state.sessionMode === "review" ? "Tiến độ ôn câu sai" : "Tiến độ phiên làm bài";
   els.progressText.textContent = `${attempted}/${state.filtered.length}`;
-  els.progressBar.style.width = `${state.filtered.length ? attempted / state.filtered.length * 100 : 0}%`;
+  const progressPercent = state.filtered.length ? attempted / state.filtered.length * 100 : 0;
+  els.progressBar.style.width = `${progressPercent}%`;
+  els.progressBar.parentElement.setAttribute("aria-valuenow", Math.round(progressPercent));
   els.correctCount.textContent = correct;
   els.wrongCount.textContent = wrong;
   els.remainingCount.textContent = state.filtered.length - attempted;
